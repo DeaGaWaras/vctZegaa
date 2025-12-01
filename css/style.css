@@ -44,6 +44,38 @@ body {
   background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), repeating-linear-gradient(220deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), repeating-linear-gradient(189deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), repeating-linear-gradient(148deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), linear-gradient(90deg, rgb(255, 255, 250), rgb(240, 240, 240));
 }
 
+
+.button-wrapper {
+    position: fixed;
+    bottom: 40px;              /* jarak dari bawah */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 9999;             /* pastikan di atas animasi */
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
 .flowers {
   position: relative;
   transform: scale(0.9);
@@ -1214,3 +1246,131 @@ body {
 }
 
 /*# sourceMappingURL=style.css.map */
+    
+
+
+/* ✨ LETTER CONTAINER */
+.letter-container {
+  position: relative;
+  margin: 0 auto;
+  margin-top: 12vh;
+  max-width: 480px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 30px rgba(255, 120, 180, 0.4);
+  z-index: 20;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 25px;
+}
+
+
+
+/* 🌸 PETALS FALLING ANIMATION */
+.petals {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.petals::before,
+.petals::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  background: pink;
+  border-radius: 50%;
+  top: -10%;
+  filter: blur(0.5px);
+  animation: fall 8s linear infinite;
+}
+
+.petals::after {
+  left: 70%;
+  animation-delay: 2s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ✨ SPARKLES */
+.sparkles {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background-image: radial-gradient(2px 2px at 20% 20%, white 50%, transparent),
+    radial-gradient(2px 2px at 80% 60%, white 50%, transparent),
+    radial-gradient(2px 2px at 40% 80%, white 50%, transparent);
+  opacity: 0.4;
+  animation: sparkleMove 6s linear infinite;
+}
+
+@keyframes sparkleMove {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-20px);
+  }
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 600px) {
+  body {
+    padding-top: 110px;
+    padding-bottom: 150px;
+  }
+
+  .letter-container {
+    margin-top: 6vh;
+    padding: 22px;
+    max-width: 92%;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .message {
+    font-size: 15px;
+  }
+}
